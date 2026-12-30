@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Date format is YYYY-MM-DD.
 
+## UNRELEASED
+
+### Changed
+
+- Fixed broken links to `API.md` in the `README.md`.
+
 ## 5.0.0
 
 Release date: 2024-08-03

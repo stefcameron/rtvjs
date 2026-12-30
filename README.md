@@ -141,14 +141,14 @@ The `[rtv.STRING, {oneOf: ['on', 'off']}]` portion of the example above is calle
 
 [Typesets](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.typeset) must be:
 
-*   Easy to express, using rich [types](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvreftypes-object) and [qualifiers](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvrefqualifiers-object).
+*   Easy to express, using rich [types](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvreftypes--object) and [qualifiers](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvrefqualifiers--object).
 *   Composable, whereby complex typesets can be built by combining multiple typesets into larger ones.
-*   Easy to customize, using [custom validators](https://github.com/stefcameron/rtvjs/blob/master/API.md#typescustom_validator-function) when the existing types and arguments don't provide the exact verification needed on a value.
+*   Easy to customize, using [custom validators](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.custom_validator) when the existing types and arguments don't provide the exact verification needed on a value.
 *   Intuitive, using simple native JavaScript language constructs like strings (for types), inline Arrays `[]` for lists and complex typesets, and inline objects `{}` for [shapes](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.shape_descriptor) (i.e. _interfaces_).
 *   [Serializable](https://github.com/stefcameron/rtvjs/blob/master/API.md#json-serialization) to JSON via `JSON.stringify()` so they can be easily transferred between systems.
     *   Backend and frontend systems in JavaScript stacks could dynamically inform one another of expectations by sharing typesets.
     *   Similar to the `@context` property of a JavaScript Object for [JSON-LD](https://json-ld.org/), an object's expected [shape](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.shape_descriptor) could be transferred along with the object itself.
-    *   With the exceptions of [custom validator](https://github.com/stefcameron/rtvjs/blob/master/API.md#typescustom_validator-function) functions and the `ctor` property of [shape object arguments](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.shape_object_args).
+    *   With the exceptions of [custom validator](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.custom_validator) functions and the `ctor` property of [shape object arguments](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.shape_object_args).
 
 # Tutorials
 
@@ -548,7 +548,7 @@ To go even further, while it verifies a given value, RTV.js also generates a _Mi
 
 To put this in perspective, if you're dealing with, say, a [Kubernetes API](https://kubernetes.io/docs/reference/kubernetes-api/) and you get a massive payload consisting of a long list of cluster objects, each further described by a very large Kubernetes cluster JSON object from which you only care to use 10 properties, you'll only write a [shape](#shapes) that describes those 10 properties. RTV.js will then generate a new object containing only those 10 properties (no matter how deeply nested they are) based on the shape you used for verification.
 
-Discarding the original value and using the [MVV](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvsuccessmvv-) instead could potentially save your app from heavy memory use depending on how many closures in your code end-up imprisoning those large objects.
+Discarding the original value and using the [MVV](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvsuccessmvv--) instead could potentially save your app from heavy memory use depending on how many closures in your code end-up imprisoning those large objects.
 
 To illustrate this, let's say you had retrieved a list of tasks from an API endpoint:
 
@@ -976,7 +976,7 @@ const note = {
 rtv.verify(note, noteShape); // ok (but not ok...)
 ```
 
-To address this issue, we can use the `context` parameter provided to any [custom validator](https://github.com/stefcameron/rtvjs/blob/master/API.md#typescustom_validator-function) since it provides a reference to the `originalValue` being validated:
+To address this issue, we can use the `context` parameter provided to any [custom validator](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.custom_validator) since it provides a reference to the `originalValue` being validated:
 
 ```javascript
 const noteShape = {
