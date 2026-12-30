@@ -76,7 +76,7 @@ These are easy to break:
 2. Add its `is*.js` and `val*.js` modules.
 3. Import the validator in `src/rtv.js` and add it to the `validators` list.
 4. Add both modules to `tools/internals.js`.
-5. Add valid values to `getValidValues()` in `test/lib/validationTestUtil.js`, which other types' tests use to check that they reject them. If the new type overlaps with others, as `INT` does with `NUMBER`, exclude it in their tests too. Add tests for both modules, and update the number of known types in `test/lib/impl.test.js`.
+5. Add valid values to `getValidValues()` in `test/lib/validationTestUtil.js`, which other types' tests use to check that they reject them. If the new type overlaps with others, as `INT` does with `NUMBER`, exclude it in their tests too. A new primitive type must also be added to the lists of primitives that `isAnyObject.test.js` and `valAnyObject.test.js` exclude. Add tests for both modules, and update the number of known types in `test/lib/impl.test.js`.
 
 ## Testing
 
