@@ -36,8 +36,8 @@ The following npm commands will get you started:
 *   `lint`: Checks the code for lint.
 *   `fmt`: Formats the code using Prettier.
 *   `fmt:check`: Checks code formatting without making any changes.
-*   `start`: Builds the library, starts Node.js in debug mode (with `--inspect`), and automatically loads the library into the global environment as `rtv` (along with `lodash` as `ld`, and `Object.prototype.toString` as `ostr`) by running the following script: `/tools/node.js`. Use DevTools or your favorite IDE to attach to the Node process to debug!
-*   `html`: Builds the library and starts `live-server` at http://localhost:8080 with a root of `/tools` where you can load any of the HTML files in that directory to manually test the build in a browser: [UMD](http://localhost:8080/rtvjs-umd.html) or [ESM](http://localhost:8080/rtvjs-esm.html).
+*   `start`: Builds the library, starts Node.js in debug mode (with `--inspect`), and automatically loads the library into the global environment as `rtv` (along with `lodash` as `ld`, and `Object.prototype.toString` as `ostr`) by running the following script: `/tools/node.mjs`. Use DevTools or your favorite IDE to attach to the Node process to debug!
+*   `html`: Builds the library and starts `live-server` at http://localhost:8080 with a root of `/tools`, where `/tools/index.html` loads the ESM dev build into the global environment as `rtv` (along with `lodash-es` as `_`) to manually test it in a browser.
 
 See `/package.json` scripts for other commands.
 
