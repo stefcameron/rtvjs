@@ -122,6 +122,52 @@ describe('module: lib/validator/valDate', () => {
     });
   });
 
+  describe('date ranges', () => {
+    const min = '1970-01-01T00:00:00Z';
+    const max = '1970-01-01T00:00:00.002Z';
+
+    it('includes both endpoints by default and keeps arguments in errors', () => {
+      const args = { min, max };
+      vtu.expectValidatorSuccess(val, new Date(0), undefined, args);
+      vtu.expectValidatorSuccess(val, new Date(2), undefined, args);
+      vtu.expectValidatorError(val, new Date(-1), qualifiers.EXPECTED, args);
+      vtu.expectValidatorError(val, new Date(3), undefined, args);
+      vtu.expectValidatorError(val, min, undefined, args);
+    });
+
+    it('can exclude either endpoint independently', () => {
+      const lower = { min, minExclusive: true };
+      const upper = { max, maxExclusive: true };
+      vtu.expectValidatorError(val, new Date(0), undefined, lower);
+      vtu.expectValidatorError(val, new Date(2), undefined, upper);
+      vtu.expectValidatorSuccess(val, new Date(1), undefined, {
+        ...lower,
+        ...upper,
+      });
+    });
+
+    it('ignores invalid, non-UTC and reversed bounds', () => {
+      vtu.expectValidatorSuccess(val, new Date(3), undefined, {
+        min: max,
+        max: min,
+      });
+      vtu.expectValidatorSuccess(val, new Date(0), undefined, {
+        min: '1970-02-30T00:00:00Z',
+        max: '1969-01-01T00:00:00',
+      });
+      vtu.expectValidatorSuccess(val, new Date(-1), undefined, {
+        min: new Date(0),
+        max: 'not a date',
+      });
+    });
+
+    it('requires a valid instant for a range and respects qualifiers', () => {
+      vtu.expectValidatorSuccess(val, new Date(NaN));
+      vtu.expectValidatorError(val, new Date(NaN), undefined, { min });
+      vtu.expectValidatorSuccess(val, null, qualifiers.EXPECTED, { min });
+    });
+  });
+
   // Minimum Viable Value
   describe('mvv', () => {
     vtu.testMvvVerbatimType(val);

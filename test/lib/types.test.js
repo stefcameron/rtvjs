@@ -55,6 +55,7 @@ describe('module: lib/types', () => {
       types.INT,
       types.SAFE_INT,
       types.FLOAT,
+      types.DATE,
       types.ARRAY,
       types.ANY_OBJECT,
       types.OBJECT,

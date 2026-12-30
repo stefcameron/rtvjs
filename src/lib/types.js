@@ -206,6 +206,23 @@ import * as pts from './onlyTypes';
  */
 
 /**
+ * <h3>Date Arguments</h3>
+ *
+ * Bounds are ISO 8601 UTC strings in the format returned by `Date#toISOString()`,
+ *  e.g. `2024-01-01T00:00:00.000Z`. Zero milliseconds may be omitted.
+ *  Invalid bounds are ignored. Comparisons use the instant represented by the
+ *  `Date`, independently of the local time zone.
+ *
+ * @typedef {Object} rtvref.types.DATE_args
+ * @property {string} [min] Earliest permitted instant, inclusive by default.
+ * @property {string} [max] Latest permitted instant, inclusive by default.
+ *  Ignored if earlier than `min`.
+ * @property {boolean} [minExclusive=false] Exclude the instant given by `min`.
+ * @property {boolean} [maxExclusive=false] Exclude the instant given by `max`.
+ * @see {@link rtvref.types.DATE}
+ */
+
+/**
  * <h3>Shape Object Arguments</h3>
  *
  * Applicable to all object types that may have a shape:
@@ -695,7 +712,7 @@ const defs = {
   [pts.FLOAT]: def(pts.FLOAT, true),
   [pts.FUNCTION]: def(pts.FUNCTION),
   [pts.REGEXP]: def(pts.REGEXP),
-  [pts.DATE]: def(pts.DATE),
+  [pts.DATE]: def(pts.DATE, true),
   [pts.ERROR]: def(pts.ERROR),
   [pts.PROMISE]: def(pts.PROMISE),
   [pts.ARRAY]: def(pts.ARRAY, true),

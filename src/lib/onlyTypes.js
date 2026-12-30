@@ -210,6 +210,10 @@ export const REGEXP = 'REGEXP';
 
 /**
  * Date rules per qualifiers: Must be a `Date` instance.
+ *  When a valid bound is specified, the date must represent a valid instant.
+ *
+ * Arguments (optional): {@link rtvref.types.DATE_args}
+ *
  * @name rtvref.types.DATE
  * @const {string}
  * @see {@link rtvref.qualifiers}
