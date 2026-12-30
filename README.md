@@ -237,6 +237,18 @@ rtv.verify(null, [rtv.STRING, {min: 0}]); // ERROR
 
 This verifies the value cannot be `null` or `undefined` because of the (implied) `REQUIRED` qualifier. However, it could be empty because the `min` argument allows a zero-length string as the value.
 
+The [`DATE` arguments](https://github.com/stefcameron/rtvjs/blob/master/API.md#rtvref.types.DATE_args) let you check a `Date` against UTC bounds. Both endpoints are inclusive by default. To accept every instant in 2024 (UTC), exclude the start of the next year.
+
+```javascript
+const in2024 = [rtv.DATE, {
+  min: '2024-01-01T00:00:00Z',
+  max: '2025-01-01T00:00:00Z',
+  maxExclusive: true
+}];
+rtv.verify(new Date('2023-12-31T19:00:00-05:00'), in2024); // ok
+rtv.verify(new Date('2025-01-01T00:00:00Z'), in2024); // ERROR
+```
+
 ### Multiple Types
 
 So far, we've seen simple typesets: Either just a string as the type name, or the type name and some arguments, and an optional qualifier that precedes it. There may be cases where a value could be one of multiple types. To verify against additional types, an Array is used to state all the possibilities: `[<qualifier>, <type1>, <type1-args>, <type2>, <type2-args>, ...]`. This is called an "Array typeset", which we've already seen in the two previous sections.

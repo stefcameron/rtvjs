@@ -7,6 +7,24 @@ import { RtvError } from '../src/lib/RtvError';
 
 describe('Integration', () => {
   describe('Typesets', () => {
+    it('compares dates by instant using JSON-serializable UTC bounds', () => {
+      const typeset = [
+        rtv.DATE,
+        {
+          min: '2024-01-01T00:00:00Z',
+          max: '2025-01-01T00:00:00Z',
+          maxExclusive: true,
+        },
+      ];
+      const range = JSON.parse(JSON.stringify(typeset));
+      expect(
+        rtv.check(new Date('2023-12-31T19:00:00-05:00'), range)
+      ).toBeInstanceOf(RtvSuccess);
+      expect(
+        rtv.check(new Date('2025-01-01T01:00:00+01:00'), range)
+      ).toBeInstanceOf(RtvError);
+    });
+
     it('should be valid non-fully-qualified typesets', () => {
       rtv.isTypeset([rtv.BOOLEAN, [rtv.STRING], [rtv.INT]], { deep: true });
     });

@@ -360,6 +360,7 @@ Members herein are _indirectly_ accessed and/or exposed through the
         * [.STRING_args](#rtvref.types.STRING_args) : <code>Object</code>
         * [.SYMBOL_args](#rtvref.types.SYMBOL_args) : <code>Object</code>
         * [.numeric_args](#rtvref.types.numeric_args) : <code>Object</code>
+        * [.DATE_args](#rtvref.types.DATE_args) : <code>Object</code>
         * [.shape_object_args](#rtvref.types.shape_object_args) : <code>Object</code>
         * [.ARRAY_args](#rtvref.types.ARRAY_args) : <code>Object</code>
         * [.collection_args](#rtvref.types.collection_args) : <code>Object</code>
@@ -493,7 +494,7 @@ Members herein are _indirectly_ accessed and/or exposed through the
         * [.valDate](#rtvref.validator.valDate) : <code>Module</code>
             * [.type](#rtvref.validator.valDate.type) : <code>string</code>
             * [.config(settings)](#rtvref.validator.valDate.config)
-            * [.validate(v, [q])](#rtvref.validator.valDate.validate) ⇒ [<code>RtvSuccess</code>](#rtvref.RtvSuccess) \| [<code>RtvError</code>](#rtvref.RtvError)
+            * [.validate(v, [q], [args])](#rtvref.validator.valDate.validate) ⇒ [<code>RtvSuccess</code>](#rtvref.RtvSuccess) \| [<code>RtvError</code>](#rtvref.RtvError)
         * [.valError](#rtvref.validator.valError) : <code>Module</code>
             * [.type](#rtvref.validator.valError.type) : <code>string</code>
             * [.config(settings)](#rtvref.validator.valError.config)
@@ -1323,6 +1324,7 @@ See the documentation for each qualifier to know which of these values they
     * [.STRING_args](#rtvref.types.STRING_args) : <code>Object</code>
     * [.SYMBOL_args](#rtvref.types.SYMBOL_args) : <code>Object</code>
     * [.numeric_args](#rtvref.types.numeric_args) : <code>Object</code>
+    * [.DATE_args](#rtvref.types.DATE_args) : <code>Object</code>
     * [.shape_object_args](#rtvref.types.shape_object_args) : <code>Object</code>
     * [.ARRAY_args](#rtvref.types.ARRAY_args) : <code>Object</code>
     * [.collection_args](#rtvref.types.collection_args) : <code>Object</code>
@@ -1605,6 +1607,9 @@ RegExp rules per qualifiers: Must be a `RegExp` instance.
 
 ### types.DATE : <code>string</code>
 Date rules per qualifiers: Must be a `Date` instance.
+ When a valid bound is specified, the date must represent a valid instant.
+
+Arguments (optional): [DATE_args](#rtvref.types.DATE_args)
 
 **Kind**: static constant of [<code>types</code>](#rtvref.types)  
 **See**
@@ -2236,6 +2241,27 @@ Applicable to all numeric types:
 | [oneOf] | <code>number</code> \| <code>Array.&lt;number&gt;</code> | An exact number to match (`===`).  Can also be a list of numbers, one of which must be an exact match. An empty  list will be ignored.  Values to match are ignored if they are not within normal range of the type   (e.g. for `NUMBER`, could be `+Infinity`, or even `NaN` if the qualifier is   not `REQUIRED`; but these values would be ignored by `FINITE` since they   aren't part of the `FINITE` range), or not numbers at all.  Note that `0` and `NaN` are permitted when the qualifier is `TRUTHY` even if   they aren't part of the list or aren't the single match. |
 | [min] | <code>number</code> | Minimum inclusive value. Ignored if `oneOf` is  specified, `min` is `NaN`, or `min` is not within normal range of the type.  Note that `0` is permitted when the qualifier is `TRUTHY` even if the minimum   does not permit it. |
 | [max] | <code>number</code> | Maximum inclusive value. Ignored if `oneOf` is  specified, `max` is `NaN`, `max` is not within normal range of the type,  or `max` is less than `min`.  Note that `0` is permitted when the qualifier is `TRUTHY` even if the minimum   does not permit it. |
+
+<a name="rtvref.types.DATE_args"></a>
+
+### types.DATE\_args : <code>Object</code>
+<h3>Date Arguments</h3>
+
+Bounds are ISO 8601 UTC strings in the format returned by `Date#toISOString()`,
+ e.g. `2024-01-01T00:00:00.000Z`. Zero milliseconds may be omitted.
+ Invalid bounds are ignored. Comparisons use the instant represented by the
+ `Date`, independently of the local time zone.
+
+**Kind**: static typedef of [<code>types</code>](#rtvref.types)  
+**See**: [DATE](#rtvref.types.DATE)  
+**Properties**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| [min] | <code>string</code> |  | Earliest permitted instant, inclusive by default. |
+| [max] | <code>string</code> |  | Latest permitted instant, inclusive by default.  Ignored if earlier than `min`. |
+| [minExclusive] | <code>boolean</code> | <code>false</code> | Exclude the instant given by `min`. |
+| [maxExclusive] | <code>boolean</code> | <code>false</code> | Exclude the instant given by `max`. |
 
 <a name="rtvref.types.shape_object_args"></a>
 
@@ -3834,7 +3860,7 @@ There can only be one validator for any given type. Where possible, each
     * [.valDate](#rtvref.validator.valDate) : <code>Module</code>
         * [.type](#rtvref.validator.valDate.type) : <code>string</code>
         * [.config(settings)](#rtvref.validator.valDate.config)
-        * [.validate(v, [q])](#rtvref.validator.valDate.validate) ⇒ [<code>RtvSuccess</code>](#rtvref.RtvSuccess) \| [<code>RtvError</code>](#rtvref.RtvError)
+        * [.validate(v, [q], [args])](#rtvref.validator.valDate.validate) ⇒ [<code>RtvSuccess</code>](#rtvref.RtvSuccess) \| [<code>RtvError</code>](#rtvref.RtvError)
     * [.valError](#rtvref.validator.valError) : <code>Module</code>
         * [.type](#rtvref.validator.valError.type) : <code>string</code>
         * [.config(settings)](#rtvref.validator.valError.config)
@@ -4196,7 +4222,7 @@ Validator Module: valDate
 * [.valDate](#rtvref.validator.valDate) : <code>Module</code>
     * [.type](#rtvref.validator.valDate.type) : <code>string</code>
     * [.config(settings)](#rtvref.validator.valDate.config)
-    * [.validate(v, [q])](#rtvref.validator.valDate.validate) ⇒ [<code>RtvSuccess</code>](#rtvref.RtvSuccess) \| [<code>RtvError</code>](#rtvref.RtvError)
+    * [.validate(v, [q], [args])](#rtvref.validator.valDate.validate) ⇒ [<code>RtvSuccess</code>](#rtvref.RtvSuccess) \| [<code>RtvError</code>](#rtvref.RtvError)
 
 <a name="rtvref.validator.valDate.type"></a>
 
@@ -4217,7 +4243,7 @@ Type: [DATE](#rtvref.types.DATE)
 
 <a name="rtvref.validator.valDate.validate"></a>
 
-#### valDate.validate(v, [q]) ⇒ [<code>RtvSuccess</code>](#rtvref.RtvSuccess) \| [<code>RtvError</code>](#rtvref.RtvError)
+#### valDate.validate(v, [q], [args]) ⇒ [<code>RtvSuccess</code>](#rtvref.RtvSuccess) \| [<code>RtvError</code>](#rtvref.RtvError)
 [Validator](#rtvref.validator.type_validator) for the
  [DATE](#rtvref.types.DATE) type.
 
@@ -4228,6 +4254,7 @@ Type: [DATE](#rtvref.types.DATE)
 | --- | --- | --- |
 | v | <code>\*</code> | Value to validate. |
 | [q] | <code>string</code> | Validation qualifier. Defaults to  [REQUIRED](#rtvref.qualifiers.REQUIRED). |
+| [args] | [<code>DATE\_args</code>](#rtvref.types.DATE_args) | Type arguments. |
 
 <a name="rtvref.validator.valError"></a>
 

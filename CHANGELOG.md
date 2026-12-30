@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Date format is YYYY-MM-DD.
 
+## [Unreleased]
+
+### Added
+
+- The `DATE` type now accepts inclusive or exclusive UTC bounds ([#12](https://github.com/stefcameron/rtvjs/issues/12)).
+
 ## 5.0.0
 
 Release date: 2024-08-03
