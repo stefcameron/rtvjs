@@ -76,7 +76,7 @@ These are easy to break:
 2. Add its `is*.js` and `val*.js` modules.
 3. Import the validator in `src/rtv.js` and add it to the `validators` list.
 4. Add both modules to `tools/internals.js`.
-5. Add valid values to `getValidValues()` in `test/lib/validationTestUtil.js`, which other types' tests use to check that they reject them. Add tests for both modules, and update the number of known types in `test/lib/impl.test.js`.
+5. Add valid values to `getValidValues()` in `test/lib/validationTestUtil.js`, which other types' tests use to check that they reject them. If the new type overlaps with others, as `INT` does with `NUMBER`, exclude it in their tests too. Add tests for both modules, and update the number of known types in `test/lib/impl.test.js`.
 
 ## Testing
 
@@ -96,6 +96,15 @@ echo 'console.log(rtv.check(1, rtv.INT).valid)' | npm run node     # dist/node/r
 ```
 
 `npm run node:internals` does the same for the internal modules, as `rtvi`.
+
+Those scripts load files directly, so also check that the package name resolves for `require`, `import`, and bundlers. Each of these should print `true`:
+
+```sh
+node -e "console.log(require('rtvjs').check(1, 'INT').valid)"
+node --input-type=module -e "import * as rtv from 'rtvjs'; console.log(rtv.check(1, rtv.INT).valid)"
+echo "import * as rtv from 'rtvjs'; console.log(rtv.check(1, rtv.INT).valid);" |
+  npx rollup --silent -p node-resolve -f es - | node --input-type=module
+```
 
 In a browser:
 
