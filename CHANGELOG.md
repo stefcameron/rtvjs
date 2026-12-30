@@ -12,6 +12,7 @@ Date format is YYYY-MM-DD.
 ### Changed
 
 - Fixed broken links to `API.md` in the `README.md`.
+- Corrected the description of the `.dev` builds in the `README.md`: They do not currently include any dev-only features.
 
 ## 5.0.0
 

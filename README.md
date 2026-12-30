@@ -27,7 +27,7 @@ The package's `./dist` directory contains various types of builds:
 
 ## Dev
 
-The `.dev` CJS and ESM builds include dev-only features such as deprecation warnings and more helpful console logs.
+The `.dev` CJS and ESM builds are not minified, and are built with `process.env.NODE_ENV` set to `development`. There is currently no dev-only code in the library, so they behave the same as the other builds.
 
 ## Slim
 
